@@ -1184,7 +1184,7 @@
             updateEarningsSimulator(20);
         }
 
-        // VARIÁVEIS EDITÁVEIS DE SAUDAÇÕES E RESPOSTAS DA STARK AI
+        // VARIÁVEIS EDITÁVEIS DE SAUDAÇÕES, KATLO E RESPOSTAS DA STARK AI
         const BRAND_NAME = "Shop do Mercado Digital";
 
         const GREETING_PREFIX_MAP = {
@@ -1200,10 +1200,11 @@
             (saudacao, marca) => `${saudacao} Seja bem-vindo(a) à ${marca}! Pode mandar sua dúvida sobre a mentoria, estrutura copie e cole, comissão de 85% ou a STARK AI.`
         ];
 
-        const KATLO_CATALOG_INFO = {
-            geralNegocios: "Temos o Catálogo Katlo para revender e faturar recorrente — ideal para qualquer negócio que precise de catálogo online, como pizzaria, lanchonete, joalheria, relógios ou lojas em geral, com pedidos diretos no WhatsApp.",
-            moda: "Na linha Katlo Moda (moda masculina, feminina, calçados e acessórios): vitrine profissional personalizada, coleções/categorias, variações de cores e tamanhos, tabela de medidas, galeria de fotos e vídeos, cupons e ofertas relâmpago, favoritos e produtos relacionados, sugestões de compra em conjunto, carrinho inteligente, pedidos direto no WhatsApp, domínio próprio e SEO automático — por R$ 87,00/ano e 15 dias grátis.",
-            protecaoAutomotivo: "Para proteção veicular, seguros, consultores e nicho automotivo: site profissional personalizado, simulador inteligente de cotações, consulta FIPE, comparador de planos e coberturas, propostas em PDF, gestão de clientes, vistorias e renovações, assistência 24h, cotação direto pelo WhatsApp, domínio próprio e SEO automático — por R$ 87,00/ano e 15 dias grátis."
+        const KATLO_CATALOG_DETAILS = {
+            estrategiaMentoria: "Dentro da mentoria você aprende como revender e faturar recorrente com esse produto, junto com as melhores estratégias para faturar no mercado digital. Valor: R$ 87,00 por ano e 15 dias de teste gratuito.",
+            negociosGerais: "Serve para qualquer negócio que precise de catálogo online — como pizzaria, lanchonete, joalheria, relógios ou lojas em geral — com vitrine digital e pedidos direto pelo WhatsApp.",
+            katloModa: "Katlo Moda (moda masculina, feminina, calçados e acessórios): vitrine profissional personalizada, coleções e categorias exclusivas, variações de cores e tamanhos, tabela de medidas, galeria de fotos e vídeos, cupons e ofertas relâmpago, favoritos e produtos relacionados, sugestões de compra em conjunto, carrinho inteligente, pedidos direto pelo WhatsApp, domínio próprio e SEO automático (R$ 87,00/ano e 15 dias grátis).",
+            protecaoAutomotivo: "Solução para corretores de seguros, consultores, empresas de proteção veicular e nicho automotivo: site profissional personalizado, simulador inteligente de cotações, consulta FIPE, comparador de planos e coberturas, propostas em PDF, gestão de interessados e clientes, central de vistorias e renovações, central de assistência 24h, cotação direto pelo WhatsApp, domínio próprio e SEO automático (R$ 87,00/ano e 15 dias grátis)."
         };
 
         const STARK_AI_REPLIES = {
@@ -1217,9 +1218,9 @@
                 "Além da estrutura base e das estratégias para faturar no mercado digital, você tem recursos prontos para aplicar no atendimento e revender com R$ 83,00 por venda."
             ],
             catalog_katlo: [
-                `${KATLO_CATALOG_INFO.geralNegocios} Dentro da mentoria você aprende como revender e faturar recorrente com as melhores estratégias do mercado digital. ${KATLO_CATALOG_INFO.moda}`,
-                `${KATLO_CATALOG_INFO.protecaoAutomotivo} E para pizzaria, lanchonete, joalheria, relógios ou qualquer loja, o Catálogo Katlo entrega vitrine com pedidos no WhatsApp e você pode revender com recorrência dentro da mentoria.`,
-                `A revenda e a estratégia recorrente do Catálogo Katlo (R$ 87,00/ano, 15 dias grátis) entram dentro da mentoria junto com as melhores estratégias para faturar no mercado digital — cobrindo moda, proteção veicular/FIPE e negócios locais como pizzaria, lanchonete, joalheria e relógios.`
+                `${KATLO_CATALOG_DETAILS.negociosGerais} ${KATLO_CATALOG_DETAILS.katloModa} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`,
+                `${KATLO_CATALOG_DETAILS.protecaoAutomotivo} E para pizzaria, lanchonete, joalheria, relógios ou lojas em geral, funciona com vitrine e pedidos pelo WhatsApp. ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`,
+                `${KATLO_CATALOG_DETAILS.estrategiaMentoria} Cobre negócios como pizzaria, lanchonete, joalheria, relógios e lojas em geral, além de Katlo Moda (cores, tamanhos, medidas, fotos/vídeos, cupons, carrinho inteligente, domínio próprio e SEO) e nicho automotivo/proteção veicular (simulador, FIPE, comparador de planos, propostas em PDF, vistorias/renovações e assistência 24h).`
             ],
             stark_trial: [
                 "A STARK AI libera 7 dias grátis sem precisar de cartão de crédito. Depois, o plano mensal é R$ 79,99 (menos de R$ 2,66 por dia).",
@@ -1227,7 +1228,7 @@
                 "São 7 dias grátis sem cartão para testar na prática. Após o teste, o mensal sai por R$ 79,99 (menos de R$ 2,66 por dia)."
             ],
             commission: [
-                "A comissão na revenda da mentoria é de 85% — R$ 83,00 por venda, com recorrência anual. Arraste o simulador abaixo de 1 a 100 clientes para ver os valores.",
+                "Na revenda da mentoria, a comissão é de 85% — R$ 83,00 por venda, com recorrência anual. Arraste o simulador abaixo de 1 a 100 clientes para ver os valores.",
                 "Cada indicação da mentoria a R$ 97,90/anual (ou 12x de R$ 10,13) paga R$ 83,00 de comissão recorrente anual, sem exigir produto próprio.",
                 "Com 85% de comissão recorrente (R$ 83,00 por venda), poucas vendas já cobrem o valor da mentoria e abrem espaço para escala."
             ],
@@ -1301,8 +1302,8 @@
 
         function detectConversationTopic(norm, raw) {
             const isCatalogKatlo = /\b(catalogo|katlo|vitrine|loja online|pizzaria|lanchonete|joalheria|relogio|relogios|moda|calcados|acessorios|protecao veicular|seguros|fipe|automotivo|87)\b/.test(norm);
-            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|dia)\b/.test(norm) && !isCatalogKatlo;
-            const isCommission = /\b(85|comissao|afiliado|recorrente|revender|indicacao|ganhar|lucro|simulador|83)\b/.test(norm) && !isCatalogKatlo;
+            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|por dia|ao dia)\b/.test(norm) && !isCatalogKatlo;
+            const isCommission = /\b(85|comissao|afiliado|recorrente|indicacao|ganhar|lucro|simulador|83)\b/.test(norm) && !isCatalogKatlo;
             const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm) && !isCatalogKatlo;
             const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|iniciante|experiencia|sem aparecer)\b/.test(norm);
             const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm) && !isCatalogKatlo;
@@ -1310,6 +1311,7 @@
             const isMentoria = /\b(mentoria|curso|acompanhamento|grupo vip|live|lives|como funciona|saber mais|sobre a mentoria)\b/.test(norm);
             const isContinuation = /\b(e como|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo|na pratica|como assim|por que|pq)\b/.test(norm) || raw.trim().split(/\s+/).length <= 2;
 
+            if (isPureGreetingMessage(norm)) return 'greeting';
             if (isCatalogKatlo) return 'catalog_katlo';
             if (isStarkTrial) return 'stark_trial';
             if (isCommission) return 'commission';
@@ -1317,7 +1319,6 @@
             if (isBonus) return 'bonus';
             if (isCopyPaste) return 'copy_paste';
             if (isWhatsapp24h) return 'whatsapp_24h';
-            if (isPureGreetingMessage(norm)) return 'greeting';
             if (isMentoria) return 'mentoria';
             if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'catalog_katlo'].includes(starkAiMemory.lastTopic)) {
                 return starkAiMemory.lastTopic;
@@ -1347,11 +1348,11 @@
                 reply = templateFn(prefix, BRAND_NAME);
             } else if (topic === 'catalog_katlo') {
                 if (/\b(moda|calcados|acessorios|roupa|roupas)\b/.test(norm)) {
-                    reply = `${KATLO_CATALOG_INFO.moda} Você aprende como revender e faturar recorrente dentro da mentoria, com as melhores estratégias para faturar no mercado digital.`;
+                    reply = `${KATLO_CATALOG_DETAILS.katloModa} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
                 } else if (/\b(protecao|veicular|seguro|seguros|fipe|automotivo|carro|moto)\b/.test(norm)) {
-                    reply = `${KATLO_CATALOG_INFO.protecaoAutomotivo} Tudo integrado às estratégias de revenda e recorrência que você aplica dentro da mentoria.`;
+                    reply = `${KATLO_CATALOG_DETAILS.protecaoAutomotivo} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
                 } else if (/\b(pizzaria|lanchonete|joalheria|relogio|relogios|loja|negocio|negocios)\b/.test(norm)) {
-                    reply = `${KATLO_CATALOG_INFO.geralNegocios} E você pode revender e faturar recorrente dentro da mentoria com as melhores estratégias do mercado digital (R$ 87,00/ano e 15 dias grátis).`;
+                    reply = `${KATLO_CATALOG_DETAILS.negociosGerais} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
                 } else {
                     const candidates = STARK_AI_REPLIES.catalog_katlo;
                     reply = pickUniqueReply(candidates, 'catalog_katlo');
