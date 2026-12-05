@@ -884,18 +884,6 @@
         </div>
     </footer>
 
-    <!-- MOBILE STICKY BOTTOM BAR -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 p-3 bg-dark-950/95 border-t border-gold-500/30 backdrop-blur-lg z-50 flex items-center justify-between gap-3">
-        <div class="flex flex-col">
-            <span class="text-xs font-black text-white leading-tight">12x de R$ 10,13</span>
-            <span class="text-[10px] text-gray-300">ou à vista por R$ 97,90</span>
-        </div>
-        <a href="https://pay.kiwify.com.br/IvQ95oC" onclick="trackCheckout()"
-           class="kiwify-checkout-btn flex-1 gold-gradient-bg text-dark-900 font-black text-xs py-3 px-4 rounded-xl text-center shadow-lg uppercase tracking-wide">
-            GARANTIR VAGA AGORA
-        </a>
-    </div>
-
     <!-- SCRIPTS INTERATIVOS, PIXEL & AFILIADOS DINÂMICOS -->
     <script>
         // Carrossel de 10 imagens reais da Mentoria (1.jpg a 10.jpg)
@@ -942,6 +930,32 @@
         function prevMentoriaSlide() {
             currentMentoriaSlide = currentMentoriaSlide <= 1 ? mentoriaSlides.length : currentMentoriaSlide - 1;
             renderMentoriaCarousel();
+        }
+
+        function initMentoriaCarouselSwipe() {
+            const imgEl = document.getElementById("mentoria-carousel-img");
+            if (!imgEl) return;
+
+            imgEl.style.touchAction = "pan-y";
+            let touchStartX = 0;
+
+            imgEl.addEventListener("touchstart", (e) => {
+                if (e.changedTouches && e.changedTouches.length > 0) {
+                    touchStartX = e.changedTouches[0].clientX;
+                }
+            }, { passive: true });
+
+            imgEl.addEventListener("touchend", (e) => {
+                if (!e.changedTouches || e.changedTouches.length === 0) return;
+                const deltaX = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(deltaX) > 40) {
+                    if (deltaX < 0) {
+                        nextMentoriaSlide();
+                    } else {
+                        prevMentoriaSlide();
+                    }
+                }
+            }, { passive: true });
         }
 
         // Simulador de Chat STARK AI
@@ -1044,6 +1058,7 @@
         // Links Dinâmicos de Afiliado (?checkout= e ?ref=) e UTMs
         document.addEventListener("DOMContentLoaded", function() {
             renderMentoriaCarousel();
+            initMentoriaCarouselSwipe();
 
             const urlParams = new URLSearchParams(window.location.search);
             const checkoutParam = urlParams.get('checkout');
