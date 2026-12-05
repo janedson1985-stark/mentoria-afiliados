@@ -1209,6 +1209,11 @@
         };
 
         const STARK_AI_REPLIES = {
+            farewell_thanks: [
+                "Agradeço muito pela sua visita! Se precisar de mais informações ou tirar dúvidas, é só me chamar aqui.\n\nNosso atendimento é 24h — se tiver mais dúvida, estarei aqui!",
+                "Obrigado(a) pela visita e pelo seu tempo por aqui! Qualquer dúvida que surgir ou se quiser mais informações, é só chamar.\n\nO atendimento é 24h e estarei aqui sempre que precisar.",
+                "Fico à disposição! Obrigado(a) pela visita — se precisar tirar mais alguma dúvida ou ver mais detalhes, é só me chamar aqui. Atendimento 24h, estarei aqui!"
+            ],
             annual_payment: [
                 "A mentoria é uma assinatura anual: você paga uma vez por ano (R$ 97,90/anual ou 12x de R$ 10,13), sem fidelidade.\n\nPara continuar fazendo parte da mentoria, basta manter a assinatura ativa anualmente de forma simples.",
                 "Não é cobrança surpresa nem fidelidade: o plano da mentoria é uma assinatura anual (paga uma vez por ano).\n\nPara continuar participando, basta estar ativo anualmente de forma simples."
@@ -1310,11 +1315,20 @@
 
         function isPureGreetingMessage(norm) {
             const cleaned = norm
-                .replace(/\b(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|tudo bom|opa+|e ai|eai|eae|salve|hello|hi|por favor|obrigado|obrigada|vlw|valeu)\b/g, ' ')
+                .replace(/\b(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|tudo bom|opa+|e ai|eai|eae|salve|hello|hi|por favor)\b/g, ' ')
                 .replace(/[^a-z0-9\s]/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
             return cleaned.length === 0;
+        }
+
+        function isFarewellOrThanksMessage(norm) {
+            const cleaned = norm
+                .replace(/\b(obg|obrigado|obrigada|obrigar|valeu|vlw|ta bom|tá bom|blz|beleza|show|otimo|ótimo|perfeito|parabens|parabéns|falou|flw|ate mais|até mais|tchau|xau|ate logo|até logo|por enquanto e so|por enquanto e isso)\b/g, ' ')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            return cleaned.length === 0 && /\b(obg|obrigado|obrigada|obrigar|valeu|vlw|ta bom|tá bom|blz|beleza|show|otimo|ótimo|perfeito|parabens|parabéns|falou|flw|ate mais|até mais|tchau|xau|ate logo|até logo)\b/.test(norm);
         }
 
         function detectConversationTopic(norm, raw) {
@@ -1334,6 +1348,7 @@
             const isContinuation = /\b(e como|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo|na pratica|como assim|por que|pq)\b/.test(norm) || raw.trim().split(/\s+/).length <= 2;
 
             if (isPureGreetingMessage(norm)) return 'greeting';
+            if (isFarewellOrThanksMessage(norm)) return 'farewell_thanks';
             if (isAnnualPayment) return 'annual_payment';
             if (isBeginnerHelp) return 'beginner_help';
             if (isCheckoutLink || isBuyIntent) return 'checkout_link';
@@ -1346,7 +1361,7 @@
             if (isCopyPaste) return 'copy_paste';
             if (isWhatsapp24h) return 'whatsapp_24h';
             if (isMentoria) return 'mentoria';
-            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'catalog_katlo', 'checkout_link'].includes(starkAiMemory.lastTopic)) {
+            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'farewell_thanks', 'catalog_katlo', 'checkout_link'].includes(starkAiMemory.lastTopic)) {
                 return starkAiMemory.lastTopic;
             }
             if (isContinuation && starkAiMemory.lastTopic === 'catalog_katlo') {
