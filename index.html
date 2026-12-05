@@ -1196,13 +1196,13 @@
         };
 
         const GREETING_VARIANTS = [
-            (saudacao, marca) => `${saudacao} Tudo bem? Seja bem-vindo(a) à ${marca}! Em que posso lhe ajudar hoje? Qual é a sua dúvida?`,
-            (saudacao, marca) => `${saudacao} Tudo ótimo por aqui! Seja bem-vindo(a) à ${marca}. Como posso te ajudar hoje e qual é a sua dúvida?`,
-            (saudacao, marca) => `${saudacao} Seja bem-vindo(a) à ${marca}! Pode mandar sua dúvida sobre a mentoria, estrutura copie e cole, comissão de 85% ou a STARK AI.`
+            (saudacao, marca) => `${saudacao} Tudo bem? Seja bem-vindo(a) à ${marca}!\n\nEm que posso lhe ajudar hoje? Qual é a sua dúvida?`,
+            (saudacao, marca) => `${saudacao} Tudo ótimo por aqui! Seja bem-vindo(a) à ${marca}.\n\nComo posso te ajudar hoje e qual é a sua dúvida?`,
+            (saudacao, marca) => `${saudacao} Seja bem-vindo(a) à ${marca}!\n\nPode mandar sua dúvida sobre a mentoria, estrutura copie e cole, comissão de 85% ou a STARK AI.`
         ];
 
         const KATLO_CATALOG_DETAILS = {
-            estrategiaMentoria: "Dentro da mentoria você aprende como revender e faturar recorrente com esse produto, junto com as melhores estratégias para faturar no mercado digital. Valor: R$ 87,00 por ano e 15 dias de teste gratuito.",
+            estrategiaMentoria: "Dentro da mentoria você aprende como revender e faturar recorrente com esse produto, junto com as melhores estratégias para faturar no mercado digital.\n\nValor: R$ 87,00 por ano e 15 dias de teste gratuito.",
             negociosGerais: "Serve para qualquer negócio que precise de catálogo online — como pizzaria, lanchonete, joalheria, relógios ou lojas em geral — com vitrine digital e pedidos direto pelo WhatsApp.",
             katloModa: "Katlo Moda (moda masculina, feminina, calçados e acessórios): vitrine profissional personalizada, coleções e categorias exclusivas, variações de cores e tamanhos, tabela de medidas, galeria de fotos e vídeos, cupons e ofertas relâmpago, favoritos e produtos relacionados, sugestões de compra em conjunto, carrinho inteligente, pedidos direto pelo WhatsApp, domínio próprio e SEO automático (R$ 87,00/ano e 15 dias grátis).",
             protecaoAutomotivo: "Solução para corretores de seguros, consultores, empresas de proteção veicular e nicho automotivo: site profissional personalizado, simulador inteligente de cotações, consulta FIPE, comparador de planos e coberturas, propostas em PDF, gestão de interessados e clientes, central de vistorias e renovações, central de assistência 24h, cotação direto pelo WhatsApp, domínio próprio e SEO automático (R$ 87,00/ano e 15 dias grátis)."
@@ -1210,52 +1210,52 @@
 
         const STARK_AI_REPLIES = {
             annual_payment: [
-                "A mentoria é uma assinatura anual: você paga uma vez por ano (R$ 97,90/anual ou 12x de R$ 10,13), sem fidelidade. Para continuar fazendo parte da mentoria, basta manter a assinatura ativa anualmente de forma simples.",
-                "Não é cobrança surpresa nem fidelidade: o plano da mentoria é uma assinatura anual (paga uma vez por ano), e para continuar participando basta estar ativo anualmente de forma simples."
+                "A mentoria é uma assinatura anual: você paga uma vez por ano (R$ 97,90/anual ou 12x de R$ 10,13), sem fidelidade.\n\nPara continuar fazendo parte da mentoria, basta manter a assinatura ativa anualmente de forma simples.",
+                "Não é cobrança surpresa nem fidelidade: o plano da mentoria é uma assinatura anual (paga uma vez por ano).\n\nPara continuar participando, basta estar ativo anualmente de forma simples."
             ],
             beginner_help: [
-                `Não se preocupe se você não sabe nada do digital! Dentro da mentoria você tem todo o acompanhamento, aulas gravadas para assistir no seu tempo e acompanhamento online com ${MENTOR_NAME}. Além disso, tem um passo a passo na área de membros onde você configura a STARK AI em 5 minutos copiando e colando para começar a atender no mesmo dia e já poder revender a mentoria no mesmo dia.`,
-                `Pode ficar tranquilo(a) mesmo não entendendo nada do digital: você conta com aulas gravadas no seu ritmo, acompanhamento online com ${MENTOR_NAME} e um passo a passo na área de membros para configurar a STARK AI em 5 minutos copiando e colando — começando a atender e já podendo revender a mentoria no mesmo dia.`
+                `Não se preocupe se você não sabe nada do digital! Dentro da mentoria você tem todo o acompanhamento, aulas gravadas para assistir no seu tempo e acompanhamento online com ${MENTOR_NAME}.\n\nAlém disso, tem um passo a passo na área de membros onde você configura a STARK AI em 5 minutos copiando e colando para começar a atender no mesmo dia e já poder revender a mentoria no mesmo dia.`,
+                `Pode ficar tranquilo(a) mesmo não entendendo nada do digital: você conta com aulas gravadas no seu ritmo e acompanhamento online com ${MENTOR_NAME}.\n\nNa área de membros você segue o passo a passo para configurar a STARK AI em 5 minutos copiando e colando — começando a atender e já podendo revender a mentoria no mesmo dia.`
             ],
             want_catalog: [
-                "Para ter acesso ao catálogo, ao suporte completo e aprender na prática como adquirir ou revender com recorrência, o caminho é garantir sua vaga na Mentoria Individual. Lá dentro você tem todo o suporte e as estratégias prontas para começar.",
-                "Adquirindo a Mentoria Individual, você recebe todo o suporte e o passo a passo de como adquirir e revender o catálogo faturando recorrente, junto com as melhores estratégias do mercado digital."
+                "Para ter acesso ao catálogo, ao suporte completo e aprender na prática como adquirir ou revender com recorrência, o caminho é garantir sua vaga na Mentoria Individual.\n\nLá dentro você tem todo o suporte e as estratégias prontas para começar.",
+                "Adquirindo a Mentoria Individual, você recebe todo o suporte e o passo a passo de como adquirir e revender o catálogo faturando recorrente.\n\nTudo junto com as melhores estratégias para faturar no mercado digital."
             ],
             checkout_link: [
                 "Para garantir a sua vaga na mentoria agora, clique em um dos botões da página (como 'GARANTIR VAGA') e finalize sua inscrição.",
                 "É só clicar em um dos botões da página para ir direto ao checkout e garantir a sua vaga na mentoria agora mesmo."
             ],
             mentoria: [
-                "Na Mentoria Individual, você recebe estrutura pronta copie e cole, acompanhamento e as melhores estratégias do mercado digital para faturar e revender com 85% de comissão recorrente (R$ 83,00 por venda), por R$ 97,90/anual ou 12x de R$ 10,13.",
-                "A mentoria reúne estratégias práticas do mercado digital, estrutura copie e cole e revenda recorrente (85% de comissão — R$ 83,00 por venda), sem exigir experiência prévia nem precisar aparecer.",
-                "Você aplica a estrutura pronta, usa as estratégias da mentoria e pode revender faturando R$ 83,00 por venda (85% recorrente). Quer ver o valor, a comissão ou como testar a STARK AI?"
+                "Na Mentoria Individual, você recebe estrutura pronta copie e cole, acompanhamento e as melhores estratégias do mercado digital para faturar e revender com 85% de comissão recorrente (R$ 83,00 por venda).\n\nCondição promocional: R$ 97,90/anual ou 12x de R$ 10,13.",
+                "A mentoria reúne estratégias práticas do mercado digital, estrutura copie e cole e revenda recorrente (85% de comissão — R$ 83,00 por venda).\n\nTudo sem exigir experiência prévia nem precisar aparecer.",
+                "Você aplica a estrutura pronta, usa as estratégias da mentoria e pode revender faturando R$ 83,00 por venda (85% recorrente).\n\nQuer ver o valor, a comissão ou como testar a STARK AI?"
             ],
             bonus: [
-                "Dentro da mentoria você conta com materiais de apoio, estrutura pronta copie e cole, estratégias práticas do mercado digital e a opção de revenda com 85% de comissão recorrente (R$ 83,00 por venda).",
+                "Dentro da mentoria você conta com materiais de apoio, estrutura pronta copie e cole e estratégias práticas do mercado digital.\n\nTambém tem a opção de revenda com 85% de comissão recorrente (R$ 83,00 por venda).",
                 "Além da estrutura base e das estratégias para faturar no mercado digital, você tem recursos prontos para aplicar no atendimento e revender com R$ 83,00 por venda."
             ],
             catalog_katlo: [
-                `${KATLO_CATALOG_DETAILS.negociosGerais} ${KATLO_CATALOG_DETAILS.katloModa} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`,
-                `${KATLO_CATALOG_DETAILS.protecaoAutomotivo} E para pizzaria, lanchonete, joalheria, relógios ou lojas em geral, funciona com vitrine e pedidos pelo WhatsApp. ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`,
-                `${KATLO_CATALOG_DETAILS.estrategiaMentoria} Cobre negócios como pizzaria, lanchonete, joalheria, relógios e lojas em geral, além de Katlo Moda (cores, tamanhos, medidas, fotos/vídeos, cupons, carrinho inteligente, domínio próprio e SEO) e nicho automotivo/proteção veicular (simulador, FIPE, comparador de planos, propostas em PDF, vistorias/renovações e assistência 24h).`
+                `${KATLO_CATALOG_DETAILS.negociosGerais}\n\n${KATLO_CATALOG_DETAILS.katloModa}\n\n${KATLO_CATALOG_DETAILS.estrategiaMentoria}`,
+                `${KATLO_CATALOG_DETAILS.protecaoAutomotivo}\n\n${KATLO_CATALOG_DETAILS.negociosGerais}\n\n${KATLO_CATALOG_DETAILS.estrategiaMentoria}`,
+                `${KATLO_CATALOG_DETAILS.estrategiaMentoria}\n\nCobre negócios como pizzaria, lanchonete, joalheria, relógios e lojas em geral, além de Katlo Moda (cores, tamanhos, medidas, fotos/vídeos, cupons, carrinho inteligente, domínio próprio e SEO) e nicho automotivo/proteção veicular (simulador, FIPE, comparador de planos, propostas em PDF, vistorias/renovações e assistência 24h).`
             ],
             stark_trial: [
-                "A STARK AI libera 7 dias grátis sem precisar de cartão de crédito. Depois, o plano mensal é R$ 79,99 (menos de R$ 2,66 por dia).",
-                "Você testa a STARK AI por 7 dias grátis sem cadastrar cartão agora; passando esse período, fica R$ 79,99/mês (menos de R$ 2,66 por dia).",
-                "São 7 dias grátis sem cartão para testar na prática. Após o teste, o mensal sai por R$ 79,99 (menos de R$ 2,66 por dia)."
+                "A STARK AI libera 7 dias grátis sem precisar de cartão de crédito.\n\nDepois, o plano mensal é R$ 79,99 (menos de R$ 2,66 por dia).",
+                "Você testa a STARK AI por 7 dias grátis sem cadastrar cartão agora.\n\nPassando esse período, fica R$ 79,99/mês (menos de R$ 2,66 por dia).",
+                "São 7 dias grátis sem cartão para testar na prática.\n\nApós o teste, o mensal sai por R$ 79,99 (menos de R$ 2,66 por dia)."
             ],
             commission: [
-                "Na revenda da mentoria, a comissão é de 85% — R$ 83,00 por venda, com recorrência anual. Arraste o simulador abaixo de 1 a 100 clientes para ver os valores.",
+                "Na revenda da mentoria, a comissão é de 85% — R$ 83,00 por venda, com recorrência anual.\n\nArraste o simulador abaixo de 1 a 100 clientes para ver os valores.",
                 "Cada indicação da mentoria a R$ 97,90/anual (ou 12x de R$ 10,13) paga R$ 83,00 de comissão recorrente anual, sem exigir produto próprio.",
                 "Com 85% de comissão recorrente (R$ 83,00 por venda), poucas vendas já cobrem o valor da mentoria e abrem espaço para escala."
             ],
             price: [
-                "A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00), em assinatura anual sem fidelidade. Na revenda, cada venda paga R$ 83,00 (85% recorrente).",
-                "São R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Com R$ 83,00 por venda na revenda, 2 vendas já superam o valor promocional.",
+                "A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00), em assinatura anual sem fidelidade.\n\nNa revenda, cada venda paga R$ 83,00 (85% recorrente).",
+                "São R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00).\n\nCom R$ 83,00 por venda na revenda, 2 vendas já superam o valor promocional.",
                 "Valor promocional: R$ 97,90/anual ou 12x de R$ 10,13, com estrutura pronta e opção de revenda com 85% de comissão."
             ],
             copy_paste: [
-                "Você recebe roteiros, mensagens e prompts prontos no modelo copie e cole para rodar no atendimento, mesmo começando do zero ou sem aparecer.",
+                "Você recebe roteiros, mensagens e prompts prontos no modelo copie e cole para rodar no atendimento.\n\nFunciona mesmo começando do zero ou sem aparecer.",
                 "Em vez de criar abordagem do zero, você parte da estrutura pronta copie e cole e ajusta conforme o lead responde.",
                 "Estrutura pronta copie e cole com roteiros e prompts para aplicar no WhatsApp sem precisar aparecer."
             ],
@@ -1265,7 +1265,7 @@
                 "Atendimento 24h no WhatsApp para tirar dúvidas iniciais e manter o ritmo do fechamento."
             ],
             general: [
-                "Posso te ajudar com a mentoria (assinatura anual de R$ 97,90 ou 12x de R$ 10,13), o passo a passo para iniciantes, a revenda com 85% de comissão (R$ 83,00/venda) ou os 7 dias grátis da STARK AI. O que você quer saber?",
+                "Posso te ajudar com a mentoria (assinatura anual de R$ 97,90 ou 12x de R$ 10,13), o passo a passo para iniciantes, a revenda com 85% de comissão (R$ 83,00/venda) ou os 7 dias grátis da STARK AI.\n\nQual ponto você quer ver?",
                 "Me diga qual dúvida você tem agora: como funciona a assinatura anual, como começar sem saber nada do digital, a comissão de R$ 83,00 por venda ou como garantir sua vaga."
             ]
         };
@@ -1374,11 +1374,11 @@
                 reply = templateFn(prefix, BRAND_NAME);
             } else if (topic === 'catalog_katlo') {
                 if (/\b(moda|calcados|acessorios|roupa|roupas)\b/.test(norm)) {
-                    reply = `${KATLO_CATALOG_DETAILS.katloModa} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
+                    reply = `${KATLO_CATALOG_DETAILS.katloModa}\n\n${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
                 } else if (/\b(protecao|veicular|seguro|seguros|fipe|automotivo|carro|moto)\b/.test(norm)) {
-                    reply = `${KATLO_CATALOG_DETAILS.protecaoAutomotivo} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
+                    reply = `${KATLO_CATALOG_DETAILS.protecaoAutomotivo}\n\n${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
                 } else if (/\b(pizzaria|lanchonete|joalheria|relogio|relogios|loja|negocio|negocios)\b/.test(norm)) {
-                    reply = `${KATLO_CATALOG_DETAILS.negociosGerais} ${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
+                    reply = `${KATLO_CATALOG_DETAILS.negociosGerais}\n\n${KATLO_CATALOG_DETAILS.estrategiaMentoria}`;
                 } else {
                     const candidates = STARK_AI_REPLIES.catalog_katlo;
                     reply = pickUniqueReply(candidates, 'catalog_katlo');
@@ -1387,7 +1387,7 @@
                 const candidates = STARK_AI_REPLIES[topic] || STARK_AI_REPLIES.general;
                 reply = pickUniqueReply(candidates, topic);
                 if (isFirstTurn && /\b(bom dia|boa tarde|boa noite|ola|oi)\b/.test(norm)) {
-                    reply = `${getGreetingPrefix(norm)} Seja bem-vindo(a) à ${BRAND_NAME}! ${reply}`;
+                    reply = `${getGreetingPrefix(norm)} Seja bem-vindo(a) à ${BRAND_NAME}!\n\n${reply}`;
                 }
             }
 
@@ -1402,6 +1402,21 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#039;');
+        }
+
+        function formatMessageParagraphs(text) {
+            const paragraphs = String(text || '')
+                .split(/\n\s*\n/)
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            if (paragraphs.length <= 1) {
+                return `<p class="m-0">${escapeHtml(text).replace(/\n/g, '<br>')}</p>`;
+            }
+
+            return paragraphs
+                .map(p => `<p class="m-0">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+                .join('');
         }
 
         function createTypingIndicator() {
@@ -1467,7 +1482,7 @@
                 wrapper.className = 'flex items-start justify-end gap-2.5';
                 wrapper.innerHTML = `
                     <div class="bg-gold-500/20 border border-gold-400/40 text-white px-4 py-3 rounded-2xl rounded-tr-none max-w-[85%] leading-relaxed">
-                        ${escapeHtml(text)}
+                        ${formatMessageParagraphs(text)}
                     </div>
                 `;
             } else {
@@ -1476,8 +1491,8 @@
                     <div class="w-7 h-7 rounded-full gold-gradient-bg text-dark-900 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
                         AI
                     </div>
-                    <div class="bg-dark-800 border border-gold-500/20 text-gray-200 px-4 py-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed">
-                        ${escapeHtml(text)}
+                    <div class="bg-dark-800 border border-gold-500/20 text-gray-200 px-4 py-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed space-y-2.5">
+                        ${formatMessageParagraphs(text)}
                     </div>
                 `;
             }
