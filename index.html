@@ -1184,15 +1184,12 @@
             updateEarningsSimulator(20);
         }
 
-        // Memória de Sessão e Base de Conhecimento da STARK AI
+        // Memória de Conversa e Interpretação Direta da STARK AI
         const starkAiMemory = {
             lastTopic: null,
-            turns: 0,
-            askedPrice: false,
-            askedCommission: false,
-            askedCatalog: false,
-            askedCopyPaste: false,
-            askedStarkTrial: false
+            history: [],
+            topicCount: {},
+            usedReplies: new Set()
         };
 
         function normalizeText(text) {
@@ -1202,69 +1199,127 @@
                 .replace(/[\u0300-\u036f]/g, '');
         }
 
+        function pickUniqueReply(candidates, topicKey) {
+            const count = starkAiMemory.topicCount[topicKey] || 0;
+            for (let i = 0; i < candidates.length; i++) {
+                const candidate = candidates[i];
+                const uniqueKey = `${topicKey}::${candidate}`;
+                if (!starkAiMemory.usedReplies.has(uniqueKey)) {
+                    starkAiMemory.usedReplies.add(uniqueKey);
+                    return candidate;
+                }
+            }
+            const fallbackIndex = count % candidates.length;
+            return candidates[fallbackIndex];
+        }
+
+        function getGreetingPrefix(norm) {
+            if (/\bbom dia\b/.test(norm)) return 'Bom dia!';
+            if (/\bboa tarde\b/.test(norm)) return 'Boa tarde!';
+            if (/\bboa noite\b/.test(norm)) return 'Boa noite!';
+            return 'Oi!';
+        }
+
+        function detectConversationTopic(norm, raw) {
+            const isGreeting = /^(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|tudo bom|opa+|e ai|eai|eae|salve|hello|hi)[\s!.?]*$/.test(norm);
+            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|dia)\b/.test(norm);
+            const isCommission = /\b(85|comissao|afiliado|recorrente|revender|indicacao|ganhar|lucro|simulador|83)\b/.test(norm);
+            const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm);
+            const isCatalog = /\b(catalogo|katlo|acervo|produtos|nicho|loja|estoque|o que vende|o que tem)\b/.test(norm);
+            const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|iniciante|experiencia|sem aparecer)\b/.test(norm);
+            const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm);
+            const isContinuation = /\b(e como|como funciona|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo|na pratica|como assim|por que|pq)\b/.test(norm) || raw.trim().split(/\s+/).length <= 3;
+
+            if (isStarkTrial) return 'stark_trial';
+            if (isCommission) return 'commission';
+            if (isPrice) return 'price';
+            if (isCatalog) return 'catalog';
+            if (isCopyPaste) return 'copy_paste';
+            if (isWhatsapp24h) return 'whatsapp_24h';
+            if (isGreeting) return 'greeting';
+            if (isContinuation && starkAiMemory.lastTopic && starkAiMemory.lastTopic !== 'greeting') return starkAiMemory.lastTopic;
+            return 'general';
+        }
+
         function generateStarkAiReply(userText) {
             const raw = String(userText || '').trim();
             const norm = normalizeText(raw);
-            starkAiMemory.turns += 1;
-
-            const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm);
-            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|dia)\b/.test(norm);
-            const isCommission = /\b(85|comissao|afiliado|recorrente|revender|indicacao|ganhar|lucro|simulador|83)\b/.test(norm);
-            const isCatalog = /\b(catalogo|acervo|produtos|nicho|loja|estoque|o que vende|o que tem)\b/.test(norm);
-            const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|iniciante|experiencia|sem aparecer)\b/.test(norm);
-            const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm);
-            const isFollowUp = /\b(e como|como funciona|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo)\b/.test(norm) || norm.split(/\s+/).length <= 3;
-
-            let topic = starkAiMemory.lastTopic;
-            if (isStarkTrial) topic = 'stark_trial';
-            else if (isCommission) topic = 'commission';
-            else if (isPrice) topic = 'price';
-            else if (isCatalog) topic = 'catalog';
-            else if (isCopyPaste) topic = 'copy_paste';
-            else if (isWhatsapp24h) topic = 'whatsapp_24h';
-            else if (!isFollowUp || !topic) topic = 'general';
+            const topic = detectConversationTopic(norm, raw);
+            const repeatedTopic = starkAiMemory.lastTopic === topic && (starkAiMemory.topicCount[topic] || 0) > 0;
 
             starkAiMemory.lastTopic = topic;
+            starkAiMemory.topicCount[topic] = (starkAiMemory.topicCount[topic] || 0) + 1;
+            starkAiMemory.history.push({ role: 'user', text: raw, topic });
 
-            if (topic === 'stark_trial') {
-                starkAiMemory.askedStarkTrial = true;
-                return 'A STARK AI libera 7 dias grátis sem precisar cadastrar cartão de crédito para você testar na prática. Após o período de teste, o plano mensal é de R$ 79,99 (o que dá menos de R$ 2,66 por dia) para manter seu atendimento inteligente rodando.';
+            let reply = '';
+
+            if (topic === 'greeting') {
+                const prefix = getGreetingPrefix(norm);
+                const options = [
+                    `${prefix} Como posso te ajudar hoje? Quer ver catálogo, comissão de 85% (R$ 83,00/venda), valor da mentoria ou os 7 dias grátis da STARK AI?`,
+                    `${prefix} Direto ao ponto: você quer saber sobre estrutura pronta copie e cole, revenda recorrente ou atendimento automático no WhatsApp?`,
+                    `${prefix} Pode mandar sua dúvida. Aqui você tem acesso ao catálogo, 85% de comissão recorrente (R$ 83,00 por venda) e teste da STARK AI por 7 dias grátis sem cartão.`
+                ];
+                reply = pickUniqueReply(options, 'greeting');
+            } else if (topic === 'catalog') {
+                const options = [
+                    'Você tem acesso ao nosso catálogo e acervo de produtos digitais e estruturas prontas, além de poder revender a mentoria com 85% de comissão (R$ 83,00 por venda). Não precisa criar produto do zero.',
+                    repeatedTopic
+                        ? 'Na prática, você usa o catálogo/acervo como base pronta e também pode revender a mentoria a R$ 97,90/anual ficando com R$ 83,00 por venda, sem montar tudo sozinho.'
+                        : 'Além do catálogo e acervo de produtos digitais e estruturas prontas, você pode revender a própria mentoria com R$ 83,00 de comissão recorrente por venda.',
+                    'O catálogo e o acervo dão opções prontas para divulgar desde o início, enquanto a revenda entrega 85% de comissão recorrente (R$ 83,00 por venda).'
+                ];
+                reply = pickUniqueReply(options, 'catalog');
+            } else if (topic === 'stark_trial') {
+                const options = [
+                    'A STARK AI libera 7 dias grátis sem precisar de cartão de crédito. Depois, o plano mensal é R$ 79,99 (menos de R$ 2,66 por dia).',
+                    repeatedTopic
+                        ? 'Você testa por 7 dias grátis sem cadastrar cartão agora; passando esse período, fica R$ 79,99/mês (menos de R$ 2,66 por dia).'
+                        : 'São 7 dias grátis sem cartão para testar na prática. Após o teste, o mensal sai por R$ 79,99 (menos de R$ 2,66 por dia).'
+                ];
+                reply = pickUniqueReply(options, 'stark_trial');
+            } else if (topic === 'commission') {
+                const options = [
+                    'A comissão é de 85% — R$ 83,00 por venda, com recorrência anual. Arraste o simulador abaixo de 1 a 100 clientes para ver os valores.',
+                    repeatedTopic
+                        ? 'Cada indicação da mentoria a R$ 97,90/anual (ou 12x de R$ 10,13) paga R$ 83,00 de comissão recorrente anual, sem exigir produto próprio.'
+                        : 'Com 85% de comissão recorrente (R$ 83,00 por venda), poucas vendas já cobrem o valor da mentoria e abrem espaço para escala.'
+                ];
+                reply = pickUniqueReply(options, 'commission');
+            } else if (topic === 'price') {
+                const options = [
+                    'A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Na revenda, cada venda paga R$ 83,00 (85% recorrente).',
+                    repeatedTopic
+                        ? 'São R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Com R$ 83,00 por venda na revenda, 2 vendas já superam o valor promocional.'
+                        : 'Valor promocional: R$ 97,90/anual ou 12x de R$ 10,13, com estrutura pronta e opção de revenda com 85% de comissão.'
+                ];
+                reply = pickUniqueReply(options, 'price');
+            } else if (topic === 'copy_paste') {
+                const options = [
+                    'Você recebe roteiros, mensagens e prompts prontos no modelo copie e cole para rodar no atendimento, mesmo começando do zero ou sem aparecer.',
+                    repeatedTopic
+                        ? 'Em vez de criar abordagem do zero, você parte da estrutura pronta copie e cole e ajusta conforme o lead responde.'
+                        : 'Estrutura pronta copie e cole com roteiros e prompts para aplicar no WhatsApp sem precisar aparecer.'
+                ];
+                reply = pickUniqueReply(options, 'copy_paste');
+            } else if (topic === 'whatsapp_24h') {
+                const options = [
+                    'No WhatsApp, o atendimento responde dúvidas comuns 24h por dia e organiza a conversa para o lead não esfriar.',
+                    repeatedTopic
+                        ? 'Quem chama fora do horário comercial recebe resposta rápida e direcionamento sem ficar esperando.'
+                        : 'Atendimento 24h no WhatsApp para tirar dúvidas iniciais e manter o ritmo do fechamento.'
+                ];
+                reply = pickUniqueReply(options, 'whatsapp_24h');
+            } else {
+                const options = [
+                    'Aqui você tem estrutura pronta copie e cole, catálogo/acervo, 85% de comissão recorrente (R$ 83,00/venda) e teste da STARK AI por 7 dias grátis sem cartão. Qual ponto você quer ver?',
+                    'Posso te detalhar na prática: catálogo, comissão de R$ 83,00 por venda (85%), preço da mentoria (R$ 97,90/anual ou 12x de R$ 10,13) ou os 7 dias grátis da STARK AI. O que você prefere ver?'
+                ];
+                reply = pickUniqueReply(options, 'general');
             }
 
-            if (topic === 'commission') {
-                starkAiMemory.askedCommission = true;
-                const refNote = starkAiMemory.askedPrice
-                    ? 'Como o valor promocional da mentoria é de R$ 97,90 à vista (ou 12x de R$ 10,13), cada indicação paga R$ 83,00 de comissão (85%) com recorrência anual.'
-                    : 'Você ganha 85% de comissão (R$ 83,00 por venda) com recorrência anual na revenda da mentoria, e pode simular qualquer quantidade de 1 a 100 clientes no simulador logo abaixo do chat.';
-                return refNote;
-            }
-
-            if (topic === 'price') {
-                starkAiMemory.askedPrice = true;
-                const extra = starkAiMemory.askedCommission
-                    ? ' E o melhor: vendendo a R$ 97,90, você recebe R$ 83,00 de comissão (85%) por venda com recorrência anual.'
-                    : ' Com essa condição, você acessa a estrutura pronta, os materiais da mentoria e pode revender faturando 85% (R$ 83,00 por venda).';
-                return `A oferta promocional da Mentoria Individual é de R$ 97,90/anual (ou 12x de R$ 10,13, de R$ 297,00).${extra}`;
-            }
-
-            if (topic === 'catalog') {
-                starkAiMemory.askedCatalog = true;
-                return 'Você conta com nosso catálogo e acervo de produtos digitais e estruturas prontas, além de poder revender a própria mentoria com 85% de comissão (R$ 83,00 por venda). Assim você não precisa criar produto do zero nem montar tudo sozinho.';
-            }
-
-            if (topic === 'copy_paste') {
-                starkAiMemory.askedCopyPaste = true;
-                return 'Nossa estrutura funciona no modelo copie e cole: você recebe roteiros, mensagens e prompts prontos para aplicar no atendimento e nas vendas, mesmo sem experiência prévia ou necessidade de aparecer.';
-            }
-
-            if (topic === 'whatsapp_24h') {
-                return 'No atendimento no WhatsApp, a IA responde dúvidas de forma rápida e organizada 24h por dia e direciona o cliente para o fechamento, enquanto você foca na escala e no acompanhamento.';
-            }
-
-            const memoryHint = starkAiMemory.askedPrice
-                ? ' Lembrando que a mentoria está por R$ 97,90/anual (ou 12x de R$ 10,13).'
-                : '';
-            return `Entendi o que você perguntou sobre "${raw}". Aqui você tem estrutura pronta copie e cole, acesso ao catálogo e possibilidade de 85% de comissão recorrente (R$ 83,00 por venda), além de testar a STARK AI por 7 dias grátis sem cartão.${memoryHint}`;
+            starkAiMemory.history.push({ role: 'ai', text: reply, topic });
+            return reply;
         }
 
         function escapeHtml(str) {
@@ -1274,6 +1329,60 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#039;');
+        }
+
+        function createTypingIndicator() {
+            const chatBox = document.getElementById('sim-chat-box');
+            if (!chatBox) return null;
+
+            const typingEl = document.createElement('div');
+            typingEl.id = 'stark-ai-typing-indicator';
+            typingEl.className = 'flex items-start gap-2.5';
+            typingEl.innerHTML = `
+                <div class="w-7 h-7 rounded-full gold-gradient-bg text-dark-900 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
+                    AI
+                </div>
+                <div class="bg-dark-800 border border-gold-500/20 text-gray-300 px-4 py-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed flex items-center gap-2">
+                    <span class="text-xs text-gold-400 font-medium">Digitando</span>
+                    <span class="inline-flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-bounce" style="animation-delay: 0ms;"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-bounce" style="animation-delay: 150ms;"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-bounce" style="animation-delay: 300ms;"></span>
+                    </span>
+                </div>
+            `;
+
+            chatBox.appendChild(typingEl);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return typingEl;
+        }
+
+        function removeTypingIndicator() {
+            const existing = document.getElementById('stark-ai-typing-indicator');
+            if (existing && existing.parentNode) {
+                existing.parentNode.removeChild(existing);
+            }
+        }
+
+        let pendingReplyTimeout = null;
+
+        function queueHumanizedStarkReply(userMessage) {
+            if (pendingReplyTimeout) {
+                clearTimeout(pendingReplyTimeout);
+                pendingReplyTimeout = null;
+            }
+
+            removeTypingIndicator();
+            createTypingIndicator();
+
+            const reply = generateStarkAiReply(userMessage);
+            const delayMs = 5000 + Math.floor(Math.random() * 1500);
+
+            pendingReplyTimeout = setTimeout(() => {
+                removeTypingIndicator();
+                appendChatMessage('ai', reply);
+                pendingReplyTimeout = null;
+            }, delayMs);
         }
 
         function appendChatMessage(sender, text) {
@@ -1306,8 +1415,7 @@
 
         function sendPresetQuestion(question) {
             appendChatMessage('user', question);
-            const reply = generateStarkAiReply(question);
-            setTimeout(() => appendChatMessage('ai', reply), 250);
+            queueHumanizedStarkReply(question);
         }
 
         function handleChatSubmit(event) {
@@ -1319,8 +1427,7 @@
 
             appendChatMessage('user', message);
             inputEl.value = '';
-            const reply = generateStarkAiReply(message);
-            setTimeout(() => appendChatMessage('ai', reply), 250);
+            queueHumanizedStarkReply(message);
         }
 
         // Evento de Checkout do Meta Pixel
