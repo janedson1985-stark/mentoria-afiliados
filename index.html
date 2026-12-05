@@ -1186,6 +1186,7 @@
 
         // VARIÁVEIS EDITÁVEIS DE SAUDAÇÕES, KATLO E RESPOSTAS DA STARK AI
         const BRAND_NAME = "Shop do Mercado Digital";
+        const MENTOR_NAME = "Janedson Freitas";
 
         const GREETING_PREFIX_MAP = {
             bomDia: "Olá, bom dia!",
@@ -1208,6 +1209,22 @@
         };
 
         const STARK_AI_REPLIES = {
+            annual_payment: [
+                "A mentoria é uma assinatura anual: você paga uma vez por ano (R$ 97,90/anual ou 12x de R$ 10,13), sem fidelidade. Para continuar fazendo parte da mentoria, basta manter a assinatura ativa anualmente de forma simples.",
+                "Não é cobrança surpresa nem fidelidade: o plano da mentoria é uma assinatura anual (paga uma vez por ano), e para continuar participando basta estar ativo anualmente de forma simples."
+            ],
+            beginner_help: [
+                `Não se preocupe se você não sabe nada do digital! Dentro da mentoria você tem todo o acompanhamento, aulas gravadas para assistir no seu tempo e acompanhamento online com ${MENTOR_NAME}. Além disso, tem um passo a passo na área de membros onde você configura a STARK AI em 5 minutos copiando e colando para começar a atender no mesmo dia e já poder revender a mentoria no mesmo dia.`,
+                `Pode ficar tranquilo(a) mesmo não entendendo nada do digital: você conta com aulas gravadas no seu ritmo, acompanhamento online com ${MENTOR_NAME} e um passo a passo na área de membros para configurar a STARK AI em 5 minutos copiando e colando — começando a atender e já podendo revender a mentoria no mesmo dia.`
+            ],
+            want_catalog: [
+                "Para ter acesso ao catálogo, ao suporte completo e aprender na prática como adquirir ou revender com recorrência, o caminho é garantir sua vaga na Mentoria Individual. Lá dentro você tem todo o suporte e as estratégias prontas para começar.",
+                "Adquirindo a Mentoria Individual, você recebe todo o suporte e o passo a passo de como adquirir e revender o catálogo faturando recorrente, junto com as melhores estratégias do mercado digital."
+            ],
+            checkout_link: [
+                "Para garantir a sua vaga na mentoria agora, clique em um dos botões da página (como 'GARANTIR VAGA') e finalize sua inscrição.",
+                "É só clicar em um dos botões da página para ir direto ao checkout e garantir a sua vaga na mentoria agora mesmo."
+            ],
             mentoria: [
                 "Na Mentoria Individual, você recebe estrutura pronta copie e cole, acompanhamento e as melhores estratégias do mercado digital para faturar e revender com 85% de comissão recorrente (R$ 83,00 por venda), por R$ 97,90/anual ou 12x de R$ 10,13.",
                 "A mentoria reúne estratégias práticas do mercado digital, estrutura copie e cole e revenda recorrente (85% de comissão — R$ 83,00 por venda), sem exigir experiência prévia nem precisar aparecer.",
@@ -1233,7 +1250,7 @@
                 "Com 85% de comissão recorrente (R$ 83,00 por venda), poucas vendas já cobrem o valor da mentoria e abrem espaço para escala."
             ],
             price: [
-                "A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Na revenda, cada venda paga R$ 83,00 (85% recorrente).",
+                "A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00), em assinatura anual sem fidelidade. Na revenda, cada venda paga R$ 83,00 (85% recorrente).",
                 "São R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Com R$ 83,00 por venda na revenda, 2 vendas já superam o valor promocional.",
                 "Valor promocional: R$ 97,90/anual ou 12x de R$ 10,13, com estrutura pronta e opção de revenda com 85% de comissão."
             ],
@@ -1248,8 +1265,8 @@
                 "Atendimento 24h no WhatsApp para tirar dúvidas iniciais e manter o ritmo do fechamento."
             ],
             general: [
-                "Aqui você tem estrutura pronta copie e cole, 85% de comissão recorrente (R$ 83,00/venda) e teste da STARK AI por 7 dias grátis sem cartão. Qual ponto você quer ver?",
-                "Posso te detalhar na prática: a mentoria (R$ 97,90/anual ou 12x de R$ 10,13), a comissão de R$ 83,00 por venda (85%) ou os 7 dias grátis da STARK AI. O que você prefere ver?"
+                "Posso te ajudar com a mentoria (assinatura anual de R$ 97,90 ou 12x de R$ 10,13), o passo a passo para iniciantes, a revenda com 85% de comissão (R$ 83,00/venda) ou os 7 dias grátis da STARK AI. O que você quer saber?",
+                "Me diga qual dúvida você tem agora: como funciona a assinatura anual, como começar sem saber nada do digital, a comissão de R$ 83,00 por venda ou como garantir sua vaga."
             ]
         };
 
@@ -1301,17 +1318,26 @@
         }
 
         function detectConversationTopic(norm, raw) {
+            const isAnnualPayment = /\b(so pago uma vez|so pago uma ves|paga uma vez|paga uma ves|uma vez por ano|uma ves por ano|anual|assinatura|fidelidade|mensalidade|todo mes|todo ano)\b/.test(norm);
+            const isBeginnerHelp = /\b(nao sei de nada|nao sei nada|nao entendo nada|nao intendo nada|nao entendo do digital|nao intendo do digital|nao sei do digital|nao sei mexer|zero|iniciante|como comeca|como comecar|5 minutos|aulas gravadas)\b/.test(norm);
+            const isCheckoutLink = /\b(link|assinar|garantir vaga|quero a vaga|quero assinar|onde clico|botao|botoes|comprar agora|fechar agora)\b/.test(norm);
+            const isWantCatalog = /\b(vou querer o catalogo|quero o catalogo|quero catalogo|querer o catalogo|adquirir o catalogo|pegar o catalogo)\b/.test(norm);
             const isCatalogKatlo = /\b(catalogo|katlo|vitrine|loja online|pizzaria|lanchonete|joalheria|relogio|relogios|moda|calcados|acessorios|protecao veicular|seguros|fipe|automotivo|87)\b/.test(norm);
-            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|por dia|ao dia)\b/.test(norm) && !isCatalogKatlo;
+            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|por dia|ao dia)\b/.test(norm) && !isCatalogKatlo && !isAnnualPayment;
             const isCommission = /\b(85|comissao|afiliado|recorrente|indicacao|ganhar|lucro|simulador|83)\b/.test(norm) && !isCatalogKatlo;
-            const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm) && !isCatalogKatlo;
-            const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|iniciante|experiencia|sem aparecer)\b/.test(norm);
+            const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm) && !isCatalogKatlo && !isAnnualPayment;
+            const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|experiencia|sem aparecer)\b/.test(norm);
             const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm) && !isCatalogKatlo;
             const isBonus = /\b(bonus|bouns|brinde|extra|presente)\b/.test(norm);
             const isMentoria = /\b(mentoria|curso|acompanhamento|grupo vip|live|lives|como funciona|saber mais|sobre a mentoria)\b/.test(norm);
+            const isBuyIntent = /^(vou querer|quero|quero sim|eu quero|aceito|bora|vamos)[\s!.?]*$/.test(norm);
             const isContinuation = /\b(e como|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo|na pratica|como assim|por que|pq)\b/.test(norm) || raw.trim().split(/\s+/).length <= 2;
 
             if (isPureGreetingMessage(norm)) return 'greeting';
+            if (isAnnualPayment) return 'annual_payment';
+            if (isBeginnerHelp) return 'beginner_help';
+            if (isCheckoutLink || isBuyIntent) return 'checkout_link';
+            if (isWantCatalog) return 'want_catalog';
             if (isCatalogKatlo) return 'catalog_katlo';
             if (isStarkTrial) return 'stark_trial';
             if (isCommission) return 'commission';
@@ -1320,7 +1346,7 @@
             if (isCopyPaste) return 'copy_paste';
             if (isWhatsapp24h) return 'whatsapp_24h';
             if (isMentoria) return 'mentoria';
-            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'catalog_katlo'].includes(starkAiMemory.lastTopic)) {
+            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'catalog_katlo', 'checkout_link'].includes(starkAiMemory.lastTopic)) {
                 return starkAiMemory.lastTopic;
             }
             if (isContinuation && starkAiMemory.lastTopic === 'catalog_katlo') {
