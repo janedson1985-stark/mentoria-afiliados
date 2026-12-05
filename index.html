@@ -1184,7 +1184,7 @@
             updateEarningsSimulator(20);
         }
 
-        // VARIÁVEIS EDITÁVEIS DE SAUDAÇÕES, KATLO E RESPOSTAS DA STARK AI
+        // VARIÁVEIS EDITÁVEIS DE SAUDAÇÕES, SUPORTE, REEMBOLSO, KATLO E RESPOSTAS DA STARK AI
         const BRAND_NAME = "Shop do Mercado Digital";
         const MENTOR_NAME = "Janedson Freitas";
 
@@ -1209,6 +1209,16 @@
         };
 
         const STARK_AI_REPLIES = {
+            support_contact: [
+                "As informações de contato e atendimento do suporte ficam dentro da área de membros da mentoria, na opção de suporte dentro da mentoria.\n\nAcesse a área de membros e abra a opção de suporte para falar com a equipe e ver os detalhes.",
+                "Para falar com o suporte ou consultar o canal oficial, basta entrar na área de membros da mentoria e ir na opção de suporte dentro da mentoria.\n\nLá você encontra as orientações e o atendimento direto de forma organizada.",
+                "Tanto para falar com o suporte quanto para consultar o contato oficial, o caminho fica dentro da área de membros da mentoria, na opção de suporte dentro da mentoria."
+            ],
+            refund_request: [
+                "Para solicitar reembolso, você nem precisa falar com vendedor: dentro da área de membros você consegue fazer isso de forma automática no botão de reembolso, de um jeito fácil e prático.\n\nE se precisar de qualquer orientação adicional, também há a opção de suporte dentro da mentoria.",
+                "O processo de reembolso é bem simples: você não precisa falar com vendedor, pois dentro da área de membros dá para fazer de forma automática no botão de reembolso, fácil e prático.\n\nCaso queira conferir alguma informação extra, basta acessar a opção de suporte dentro da mentoria.",
+                "Dentro da área de membros você faz o reembolso de forma automática no botão de reembolso, fácil e prático, sem precisar falar com vendedor.\n\nPara outras dúvidas ou acompanhamento, você também conta com a opção de suporte dentro da mentoria."
+            ],
             farewell_thanks: [
                 "Agradeço muito pela sua visita! Se precisar de mais informações ou tirar dúvidas, é só me chamar aqui.\n\nNosso atendimento é 24h — se tiver mais dúvida, estarei aqui!",
                 "Obrigado(a) pela visita e pelo seu tempo por aqui! Qualquer dúvida que surgir ou se quiser mais informações, é só chamar.\n\nO atendimento é 24h e estarei aqui sempre que precisar.",
@@ -1332,6 +1342,8 @@
         }
 
         function detectConversationTopic(norm, raw) {
+            const isRefundRequest = /\b(reembolso|reembolsar|fazer reembolso|pedir reembolso|devolucao|devolver|estorno|cancelar compra|cancelamento)\b/.test(norm);
+            const isSupportContact = /\b(numero do suporte|nomeu do suporte|falar com o suporte|falar com suporte|contato do suporte|whatsapp do suporte|telefone do suporte|suporte|atendimento humano|falar com alguem)\b/.test(norm);
             const isAnnualPayment = /\b(so pago uma vez|so pago uma ves|paga uma vez|paga uma ves|uma vez por ano|uma ves por ano|anual|assinatura|fidelidade|mensalidade|todo mes|todo ano)\b/.test(norm);
             const isBeginnerHelp = /\b(nao sei de nada|nao sei nada|nao entendo nada|nao intendo nada|nao entendo do digital|nao intendo do digital|nao sei do digital|nao sei mexer|zero|iniciante|como comeca|como comecar|5 minutos|aulas gravadas)\b/.test(norm);
             const isCheckoutLink = /\b(link|assinar|garantir vaga|quero a vaga|quero assinar|onde clico|botao|botoes|comprar agora|fechar agora)\b/.test(norm);
@@ -1341,7 +1353,7 @@
             const isCommission = /\b(85|comissao|afiliado|recorrente|indicacao|ganhar|lucro|simulador|83)\b/.test(norm) && !isCatalogKatlo;
             const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm) && !isCatalogKatlo && !isAnnualPayment;
             const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|experiencia|sem aparecer)\b/.test(norm);
-            const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm) && !isCatalogKatlo;
+            const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm) && !isCatalogKatlo && !isSupportContact;
             const isBonus = /\b(bonus|bouns|brinde|extra|presente)\b/.test(norm);
             const isMentoria = /\b(mentoria|curso|acompanhamento|grupo vip|live|lives|como funciona|saber mais|sobre a mentoria)\b/.test(norm);
             const isBuyIntent = /^(vou querer|quero|quero sim|eu quero|aceito|bora|vamos)[\s!.?]*$/.test(norm);
@@ -1349,6 +1361,8 @@
 
             if (isPureGreetingMessage(norm)) return 'greeting';
             if (isFarewellOrThanksMessage(norm)) return 'farewell_thanks';
+            if (isRefundRequest) return 'refund_request';
+            if (isSupportContact) return 'support_contact';
             if (isAnnualPayment) return 'annual_payment';
             if (isBeginnerHelp) return 'beginner_help';
             if (isCheckoutLink || isBuyIntent) return 'checkout_link';
@@ -1361,7 +1375,7 @@
             if (isCopyPaste) return 'copy_paste';
             if (isWhatsapp24h) return 'whatsapp_24h';
             if (isMentoria) return 'mentoria';
-            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'farewell_thanks', 'catalog_katlo', 'checkout_link'].includes(starkAiMemory.lastTopic)) {
+            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'farewell_thanks', 'support_contact', 'refund_request', 'catalog_katlo', 'checkout_link'].includes(starkAiMemory.lastTopic)) {
                 return starkAiMemory.lastTopic;
             }
             if (isContinuation && starkAiMemory.lastTopic === 'catalog_katlo') {
