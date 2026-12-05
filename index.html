@@ -1184,6 +1184,74 @@
             updateEarningsSimulator(20);
         }
 
+        // VARIÁVEIS EDITÁVEIS DE SAUDAÇÕES E RESPOSTAS DA STARK AI
+        const BRAND_NAME = "Shop do Mercado Digital";
+
+        const GREETING_PREFIX_MAP = {
+            bomDia: "Olá, bom dia!",
+            boaTarde: "Olá, boa tarde!",
+            boaNoite: "Olá, boa noite!",
+            padrao: "Olá!"
+        };
+
+        const GREETING_VARIANTS = [
+            (saudacao, marca) => `${saudacao} Tudo bem? Seja bem-vindo(a) à ${marca}! Em que posso lhe ajudar hoje? Qual é a sua dúvida?`,
+            (saudacao, marca) => `${saudacao} Tudo ótimo por aqui! Seja bem-vindo(a) à ${marca}. Como posso te ajudar hoje e qual é a sua dúvida?`,
+            (saudacao, marca) => `${saudacao} Seja bem-vindo(a) à ${marca}! Pode mandar sua dúvida sobre a mentoria, estrutura copie e cole, comissão de 85% ou a STARK AI.`
+        ];
+
+        const KATLO_CATALOG_INFO = {
+            geralNegocios: "Temos o Catálogo Katlo para revender e faturar recorrente — ideal para qualquer negócio que precise de catálogo online, como pizzaria, lanchonete, joalheria, relógios ou lojas em geral, com pedidos diretos no WhatsApp.",
+            moda: "Na linha Katlo Moda (moda masculina, feminina, calçados e acessórios): vitrine profissional personalizada, coleções/categorias, variações de cores e tamanhos, tabela de medidas, galeria de fotos e vídeos, cupons e ofertas relâmpago, favoritos e produtos relacionados, sugestões de compra em conjunto, carrinho inteligente, pedidos direto no WhatsApp, domínio próprio e SEO automático — por R$ 87,00/ano e 15 dias grátis.",
+            protecaoAutomotivo: "Para proteção veicular, seguros, consultores e nicho automotivo: site profissional personalizado, simulador inteligente de cotações, consulta FIPE, comparador de planos e coberturas, propostas em PDF, gestão de clientes, vistorias e renovações, assistência 24h, cotação direto pelo WhatsApp, domínio próprio e SEO automático — por R$ 87,00/ano e 15 dias grátis."
+        };
+
+        const STARK_AI_REPLIES = {
+            mentoria: [
+                "Na Mentoria Individual, você recebe estrutura pronta copie e cole, acompanhamento e as melhores estratégias do mercado digital para faturar e revender com 85% de comissão recorrente (R$ 83,00 por venda), por R$ 97,90/anual ou 12x de R$ 10,13.",
+                "A mentoria reúne estratégias práticas do mercado digital, estrutura copie e cole e revenda recorrente (85% de comissão — R$ 83,00 por venda), sem exigir experiência prévia nem precisar aparecer.",
+                "Você aplica a estrutura pronta, usa as estratégias da mentoria e pode revender faturando R$ 83,00 por venda (85% recorrente). Quer ver o valor, a comissão ou como testar a STARK AI?"
+            ],
+            bonus: [
+                "Dentro da mentoria você conta com materiais de apoio, estrutura pronta copie e cole, estratégias práticas do mercado digital e a opção de revenda com 85% de comissão recorrente (R$ 83,00 por venda).",
+                "Além da estrutura base e das estratégias para faturar no mercado digital, você tem recursos prontos para aplicar no atendimento e revender com R$ 83,00 por venda."
+            ],
+            catalog_katlo: [
+                `${KATLO_CATALOG_INFO.geralNegocios} Dentro da mentoria você aprende como revender e faturar recorrente com as melhores estratégias do mercado digital. ${KATLO_CATALOG_INFO.moda}`,
+                `${KATLO_CATALOG_INFO.protecaoAutomotivo} E para pizzaria, lanchonete, joalheria, relógios ou qualquer loja, o Catálogo Katlo entrega vitrine com pedidos no WhatsApp e você pode revender com recorrência dentro da mentoria.`,
+                `A revenda e a estratégia recorrente do Catálogo Katlo (R$ 87,00/ano, 15 dias grátis) entram dentro da mentoria junto com as melhores estratégias para faturar no mercado digital — cobrindo moda, proteção veicular/FIPE e negócios locais como pizzaria, lanchonete, joalheria e relógios.`
+            ],
+            stark_trial: [
+                "A STARK AI libera 7 dias grátis sem precisar de cartão de crédito. Depois, o plano mensal é R$ 79,99 (menos de R$ 2,66 por dia).",
+                "Você testa a STARK AI por 7 dias grátis sem cadastrar cartão agora; passando esse período, fica R$ 79,99/mês (menos de R$ 2,66 por dia).",
+                "São 7 dias grátis sem cartão para testar na prática. Após o teste, o mensal sai por R$ 79,99 (menos de R$ 2,66 por dia)."
+            ],
+            commission: [
+                "A comissão na revenda da mentoria é de 85% — R$ 83,00 por venda, com recorrência anual. Arraste o simulador abaixo de 1 a 100 clientes para ver os valores.",
+                "Cada indicação da mentoria a R$ 97,90/anual (ou 12x de R$ 10,13) paga R$ 83,00 de comissão recorrente anual, sem exigir produto próprio.",
+                "Com 85% de comissão recorrente (R$ 83,00 por venda), poucas vendas já cobrem o valor da mentoria e abrem espaço para escala."
+            ],
+            price: [
+                "A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Na revenda, cada venda paga R$ 83,00 (85% recorrente).",
+                "São R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Com R$ 83,00 por venda na revenda, 2 vendas já superam o valor promocional.",
+                "Valor promocional: R$ 97,90/anual ou 12x de R$ 10,13, com estrutura pronta e opção de revenda com 85% de comissão."
+            ],
+            copy_paste: [
+                "Você recebe roteiros, mensagens e prompts prontos no modelo copie e cole para rodar no atendimento, mesmo começando do zero ou sem aparecer.",
+                "Em vez de criar abordagem do zero, você parte da estrutura pronta copie e cole e ajusta conforme o lead responde.",
+                "Estrutura pronta copie e cole com roteiros e prompts para aplicar no WhatsApp sem precisar aparecer."
+            ],
+            whatsapp_24h: [
+                "No WhatsApp, o atendimento responde dúvidas comuns 24h por dia e organiza a conversa para o lead não esfriar.",
+                "Quem chama fora do horário comercial recebe resposta rápida e direcionamento sem ficar esperando.",
+                "Atendimento 24h no WhatsApp para tirar dúvidas iniciais e manter o ritmo do fechamento."
+            ],
+            general: [
+                "Aqui você tem estrutura pronta copie e cole, 85% de comissão recorrente (R$ 83,00/venda) e teste da STARK AI por 7 dias grátis sem cartão. Qual ponto você quer ver?",
+                "Posso te detalhar na prática: a mentoria (R$ 97,90/anual ou 12x de R$ 10,13), a comissão de R$ 83,00 por venda (85%) ou os 7 dias grátis da STARK AI. O que você prefere ver?"
+            ]
+        };
+
         // Memória de Conversa e Interpretação Direta da STARK AI
         const starkAiMemory = {
             lastTopic: null,
@@ -1196,7 +1264,9 @@
             return String(text || '')
                 .toLowerCase()
                 .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '');
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
         function pickUniqueReply(candidates, topicKey) {
@@ -1214,30 +1284,47 @@
         }
 
         function getGreetingPrefix(norm) {
-            if (/\bbom dia\b/.test(norm)) return 'Bom dia!';
-            if (/\bboa tarde\b/.test(norm)) return 'Boa tarde!';
-            if (/\bboa noite\b/.test(norm)) return 'Boa noite!';
-            return 'Oi!';
+            if (/\bbom dia\b/.test(norm)) return GREETING_PREFIX_MAP.bomDia;
+            if (/\bboa tarde\b/.test(norm)) return GREETING_PREFIX_MAP.boaTarde;
+            if (/\bboa noite\b/.test(norm)) return GREETING_PREFIX_MAP.boaNoite;
+            return GREETING_PREFIX_MAP.padrao;
+        }
+
+        function isPureGreetingMessage(norm) {
+            const cleaned = norm
+                .replace(/\b(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|tudo bom|opa+|e ai|eai|eae|salve|hello|hi|por favor|obrigado|obrigada|vlw|valeu)\b/g, ' ')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            return cleaned.length === 0;
         }
 
         function detectConversationTopic(norm, raw) {
-            const isGreeting = /^(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|tudo bom|opa+|e ai|eai|eae|salve|hello|hi)[\s!.?]*$/.test(norm);
-            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|dia)\b/.test(norm);
-            const isCommission = /\b(85|comissao|afiliado|recorrente|revender|indicacao|ganhar|lucro|simulador|83)\b/.test(norm);
-            const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm);
-            const isCatalog = /\b(catalogo|katlo|acervo|produtos|nicho|loja|estoque|o que vende|o que tem)\b/.test(norm);
+            const isCatalogKatlo = /\b(catalogo|katlo|vitrine|loja online|pizzaria|lanchonete|joalheria|relogio|relogios|moda|calcados|acessorios|protecao veicular|seguros|fipe|automotivo|87)\b/.test(norm);
+            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|dia)\b/.test(norm) && !isCatalogKatlo;
+            const isCommission = /\b(85|comissao|afiliado|recorrente|revender|indicacao|ganhar|lucro|simulador|83)\b/.test(norm) && !isCatalogKatlo;
+            const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm) && !isCatalogKatlo;
             const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|iniciante|experiencia|sem aparecer)\b/.test(norm);
-            const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm);
-            const isContinuation = /\b(e como|como funciona|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo|na pratica|como assim|por que|pq)\b/.test(norm) || raw.trim().split(/\s+/).length <= 3;
+            const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm) && !isCatalogKatlo;
+            const isBonus = /\b(bonus|bouns|brinde|extra|presente)\b/.test(norm);
+            const isMentoria = /\b(mentoria|curso|acompanhamento|grupo vip|live|lives|como funciona|saber mais|sobre a mentoria)\b/.test(norm);
+            const isContinuation = /\b(e como|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo|na pratica|como assim|por que|pq)\b/.test(norm) || raw.trim().split(/\s+/).length <= 2;
 
+            if (isCatalogKatlo) return 'catalog_katlo';
             if (isStarkTrial) return 'stark_trial';
             if (isCommission) return 'commission';
             if (isPrice) return 'price';
-            if (isCatalog) return 'catalog';
+            if (isBonus) return 'bonus';
             if (isCopyPaste) return 'copy_paste';
             if (isWhatsapp24h) return 'whatsapp_24h';
-            if (isGreeting) return 'greeting';
-            if (isContinuation && starkAiMemory.lastTopic && starkAiMemory.lastTopic !== 'greeting') return starkAiMemory.lastTopic;
+            if (isPureGreetingMessage(norm)) return 'greeting';
+            if (isMentoria) return 'mentoria';
+            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'catalog_katlo'].includes(starkAiMemory.lastTopic)) {
+                return starkAiMemory.lastTopic;
+            }
+            if (isContinuation && starkAiMemory.lastTopic === 'catalog_katlo') {
+                return 'catalog_katlo';
+            }
             return 'general';
         }
 
@@ -1245,7 +1332,7 @@
             const raw = String(userText || '').trim();
             const norm = normalizeText(raw);
             const topic = detectConversationTopic(norm, raw);
-            const repeatedTopic = starkAiMemory.lastTopic === topic && (starkAiMemory.topicCount[topic] || 0) > 0;
+            const isFirstTurn = starkAiMemory.history.length === 0;
 
             starkAiMemory.lastTopic = topic;
             starkAiMemory.topicCount[topic] = (starkAiMemory.topicCount[topic] || 0) + 1;
@@ -1255,67 +1342,26 @@
 
             if (topic === 'greeting') {
                 const prefix = getGreetingPrefix(norm);
-                const options = [
-                    `${prefix} Como posso te ajudar hoje? Quer ver catálogo, comissão de 85% (R$ 83,00/venda), valor da mentoria ou os 7 dias grátis da STARK AI?`,
-                    `${prefix} Direto ao ponto: você quer saber sobre estrutura pronta copie e cole, revenda recorrente ou atendimento automático no WhatsApp?`,
-                    `${prefix} Pode mandar sua dúvida. Aqui você tem acesso ao catálogo, 85% de comissão recorrente (R$ 83,00 por venda) e teste da STARK AI por 7 dias grátis sem cartão.`
-                ];
-                reply = pickUniqueReply(options, 'greeting');
-            } else if (topic === 'catalog') {
-                const options = [
-                    'Você tem acesso ao nosso catálogo e acervo de produtos digitais e estruturas prontas, além de poder revender a mentoria com 85% de comissão (R$ 83,00 por venda). Não precisa criar produto do zero.',
-                    repeatedTopic
-                        ? 'Na prática, você usa o catálogo/acervo como base pronta e também pode revender a mentoria a R$ 97,90/anual ficando com R$ 83,00 por venda, sem montar tudo sozinho.'
-                        : 'Além do catálogo e acervo de produtos digitais e estruturas prontas, você pode revender a própria mentoria com R$ 83,00 de comissão recorrente por venda.',
-                    'O catálogo e o acervo dão opções prontas para divulgar desde o início, enquanto a revenda entrega 85% de comissão recorrente (R$ 83,00 por venda).'
-                ];
-                reply = pickUniqueReply(options, 'catalog');
-            } else if (topic === 'stark_trial') {
-                const options = [
-                    'A STARK AI libera 7 dias grátis sem precisar de cartão de crédito. Depois, o plano mensal é R$ 79,99 (menos de R$ 2,66 por dia).',
-                    repeatedTopic
-                        ? 'Você testa por 7 dias grátis sem cadastrar cartão agora; passando esse período, fica R$ 79,99/mês (menos de R$ 2,66 por dia).'
-                        : 'São 7 dias grátis sem cartão para testar na prática. Após o teste, o mensal sai por R$ 79,99 (menos de R$ 2,66 por dia).'
-                ];
-                reply = pickUniqueReply(options, 'stark_trial');
-            } else if (topic === 'commission') {
-                const options = [
-                    'A comissão é de 85% — R$ 83,00 por venda, com recorrência anual. Arraste o simulador abaixo de 1 a 100 clientes para ver os valores.',
-                    repeatedTopic
-                        ? 'Cada indicação da mentoria a R$ 97,90/anual (ou 12x de R$ 10,13) paga R$ 83,00 de comissão recorrente anual, sem exigir produto próprio.'
-                        : 'Com 85% de comissão recorrente (R$ 83,00 por venda), poucas vendas já cobrem o valor da mentoria e abrem espaço para escala.'
-                ];
-                reply = pickUniqueReply(options, 'commission');
-            } else if (topic === 'price') {
-                const options = [
-                    'A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Na revenda, cada venda paga R$ 83,00 (85% recorrente).',
-                    repeatedTopic
-                        ? 'São R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00). Com R$ 83,00 por venda na revenda, 2 vendas já superam o valor promocional.'
-                        : 'Valor promocional: R$ 97,90/anual ou 12x de R$ 10,13, com estrutura pronta e opção de revenda com 85% de comissão.'
-                ];
-                reply = pickUniqueReply(options, 'price');
-            } else if (topic === 'copy_paste') {
-                const options = [
-                    'Você recebe roteiros, mensagens e prompts prontos no modelo copie e cole para rodar no atendimento, mesmo começando do zero ou sem aparecer.',
-                    repeatedTopic
-                        ? 'Em vez de criar abordagem do zero, você parte da estrutura pronta copie e cole e ajusta conforme o lead responde.'
-                        : 'Estrutura pronta copie e cole com roteiros e prompts para aplicar no WhatsApp sem precisar aparecer.'
-                ];
-                reply = pickUniqueReply(options, 'copy_paste');
-            } else if (topic === 'whatsapp_24h') {
-                const options = [
-                    'No WhatsApp, o atendimento responde dúvidas comuns 24h por dia e organiza a conversa para o lead não esfriar.',
-                    repeatedTopic
-                        ? 'Quem chama fora do horário comercial recebe resposta rápida e direcionamento sem ficar esperando.'
-                        : 'Atendimento 24h no WhatsApp para tirar dúvidas iniciais e manter o ritmo do fechamento.'
-                ];
-                reply = pickUniqueReply(options, 'whatsapp_24h');
+                const count = starkAiMemory.topicCount.greeting || 1;
+                const templateFn = GREETING_VARIANTS[(count - 1) % GREETING_VARIANTS.length];
+                reply = templateFn(prefix, BRAND_NAME);
+            } else if (topic === 'catalog_katlo') {
+                if (/\b(moda|calcados|acessorios|roupa|roupas)\b/.test(norm)) {
+                    reply = `${KATLO_CATALOG_INFO.moda} Você aprende como revender e faturar recorrente dentro da mentoria, com as melhores estratégias para faturar no mercado digital.`;
+                } else if (/\b(protecao|veicular|seguro|seguros|fipe|automotivo|carro|moto)\b/.test(norm)) {
+                    reply = `${KATLO_CATALOG_INFO.protecaoAutomotivo} Tudo integrado às estratégias de revenda e recorrência que você aplica dentro da mentoria.`;
+                } else if (/\b(pizzaria|lanchonete|joalheria|relogio|relogios|loja|negocio|negocios)\b/.test(norm)) {
+                    reply = `${KATLO_CATALOG_INFO.geralNegocios} E você pode revender e faturar recorrente dentro da mentoria com as melhores estratégias do mercado digital (R$ 87,00/ano e 15 dias grátis).`;
+                } else {
+                    const candidates = STARK_AI_REPLIES.catalog_katlo;
+                    reply = pickUniqueReply(candidates, 'catalog_katlo');
+                }
             } else {
-                const options = [
-                    'Aqui você tem estrutura pronta copie e cole, catálogo/acervo, 85% de comissão recorrente (R$ 83,00/venda) e teste da STARK AI por 7 dias grátis sem cartão. Qual ponto você quer ver?',
-                    'Posso te detalhar na prática: catálogo, comissão de R$ 83,00 por venda (85%), preço da mentoria (R$ 97,90/anual ou 12x de R$ 10,13) ou os 7 dias grátis da STARK AI. O que você prefere ver?'
-                ];
-                reply = pickUniqueReply(options, 'general');
+                const candidates = STARK_AI_REPLIES[topic] || STARK_AI_REPLIES.general;
+                reply = pickUniqueReply(candidates, topic);
+                if (isFirstTurn && /\b(bom dia|boa tarde|boa noite|ola|oi)\b/.test(norm)) {
+                    reply = `${getGreetingPrefix(norm)} Seja bem-vindo(a) à ${BRAND_NAME}! ${reply}`;
+                }
             }
 
             starkAiMemory.history.push({ role: 'ai', text: reply, topic });
