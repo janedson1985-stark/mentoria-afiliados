@@ -1110,18 +1110,50 @@
             const imgEl = document.getElementById("mentoria-carousel-img");
             if (!imgEl) return;
 
-            imgEl.style.touchAction = "pan-y";
+            imgEl.style.touchAction = "pinch-zoom pan-y";
+            if (imgEl.parentElement) {
+                imgEl.parentElement.style.touchAction = "pinch-zoom pan-y";
+            }
+
             let touchStartX = 0;
+            let isMultiTouchGesture = false;
 
             imgEl.addEventListener("touchstart", (e) => {
-                if (e.changedTouches && e.changedTouches.length > 0) {
-                    touchStartX = e.changedTouches[0].clientX;
+                if (!e.touches) return;
+
+                if (e.touches.length > 1) {
+                    isMultiTouchGesture = true;
+                    touchStartX = 0;
+                    return;
+                }
+
+                if (e.touches.length === 1 && !isMultiTouchGesture) {
+                    touchStartX = e.touches[0].clientX;
+                }
+            }, { passive: true });
+
+            imgEl.addEventListener("touchmove", (e) => {
+                if (e.touches && e.touches.length > 1) {
+                    isMultiTouchGesture = true;
+                    touchStartX = 0;
                 }
             }, { passive: true });
 
             imgEl.addEventListener("touchend", (e) => {
-                if (!e.changedTouches || e.changedTouches.length === 0) return;
+                if (isMultiTouchGesture) {
+                    if (!e.touches || e.touches.length === 0) {
+                        isMultiTouchGesture = false;
+                        touchStartX = 0;
+                    }
+                    return;
+                }
+
+                if (!e.changedTouches || e.changedTouches.length !== 1) return;
+                if (e.touches && e.touches.length > 0) return;
+
                 const deltaX = e.changedTouches[0].clientX - touchStartX;
+                touchStartX = 0;
+
                 if (Math.abs(deltaX) > 40) {
                     if (deltaX < 0) {
                         nextMentoriaSlide();
@@ -1129,6 +1161,11 @@
                         prevMentoriaSlide();
                     }
                 }
+            }, { passive: true });
+
+            imgEl.addEventListener("touchcancel", () => {
+                isMultiTouchGesture = false;
+                touchStartX = 0;
             }, { passive: true });
         }
 
